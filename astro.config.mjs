@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import keystatic from '@keystatic/astro';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@astrojs/react';
 import mdx from '@astrojs/mdx';
@@ -18,6 +19,8 @@ const prettyCodeOptions = {
   keepBackground: false,
 };
 
+const isDev = process.env.NODE_ENV !== 'production';
+
 // https://astro.build/config
 export default defineConfig({
   site: CONFIG.site.url,
@@ -29,6 +32,7 @@ export default defineConfig({
 
   integrations: [
     react(),
+    ...(isDev ? [keystatic()] : []),
     mdx({
       remarkPlugins: [remarkGfm, remarkCodeMeta],
       rehypePlugins: [[rehypePrettyCode, prettyCodeOptions]],
