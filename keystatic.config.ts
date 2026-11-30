@@ -22,7 +22,7 @@ export default config({
         initials: fields.text({ label: 'Inisial (Untuk Avatar Fallback)', defaultValue: 'AW' }),
         avatarUrl: fields.image({
           label: 'Foto Profil (Upload File)',
-          description: 'Upload foto profil kamu langsung dari komputer (JPG/PNG/WebP)',
+          description: 'Upload foto profil kamu langsung dari komputer (Otomatis dikonversi ke WebP ringan)',
           directory: 'public/images',
           publicPath: '/images/',
         }),

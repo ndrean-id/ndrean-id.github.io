@@ -122,7 +122,7 @@ export const DATA = {
   locationLink: profileData.locationLink || "https://www.google.com/maps",
   description: profileData.description || "",
   summary: profileData.summary || "",
-  avatarUrl: profileData.avatarUrl || "/picofme.png",
+  avatarUrl: profileData.avatarUrl || "/picofme.webp",
   ogImage: "/og_image.png",
 
   sections: {
