@@ -14,14 +14,14 @@ export default config({
   },
   collections: {
     blog: collection({
-      label: 'Blog Posts',
+      label: 'Portofolio',
       slugField: 'title',
       path: 'src/content/blog/*',
       format: { contentField: 'content' },
       schema: {
-        title: fields.slug({ name: { label: 'Judul Artikel' } }),
+        title: fields.slug({ name: { label: 'Judul Portofolio' } }),
         publishedAt: fields.date({
-          label: 'Tanggal Terbit',
+          label: 'Tanggal Proyek',
           defaultValue: { kind: 'today' },
         }),
         updatedAt: fields.date({
@@ -29,22 +29,22 @@ export default config({
           validation: { isRequired: false },
         }),
         author: fields.text({
-          label: 'Penulis',
+          label: 'Pembuat / Klien',
           defaultValue: 'Andre Wahyu',
         }),
         summary: fields.text({
-          label: 'Ringkasan / Meta Description',
+          label: 'Ringkasan Proyek / Meta Description',
           multiline: true,
         }),
         image: fields.text({
-          label: 'URL Gambar Cover',
+          label: 'URL Gambar Cover Proyek',
         }),
         content: fields.mdx({
-          label: 'Isi Konten Artikel',
+          label: 'Detail & Dokumentasi Portofolio',
           options: {
             image: {
-              directory: 'public/blog',
-              publicPath: '/blog/',
+              directory: 'public/portofolio',
+              publicPath: '/portofolio/',
             },
           },
         }),
