@@ -59,6 +59,7 @@ export default function HackathonsSection() {
                         key={idx}
                         target="_blank"
                         rel="noopener noreferrer"
+                        aria-label={`${link.title} - ${hackathon.title}`}
                       >
                         <Badge className="flex items-center gap-1.5 text-xs bg-primary text-primary-foreground">
                           {link.icon}

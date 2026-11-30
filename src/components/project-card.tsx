@@ -63,6 +63,7 @@ export function ProjectCard({
           target="_blank"
           rel="noopener noreferrer"
           className="block"
+          aria-label={`Lihat proyek ${title}`}
         >
           {video ? (
             <video
@@ -72,6 +73,7 @@ export function ProjectCard({
               muted
               playsInline
               className="w-full h-48 object-cover"
+              aria-label={`Video demo ${title}`}
             />
           ) : image ? (
             <ProjectImage src={image} alt={title} />
@@ -88,6 +90,7 @@ export function ProjectCard({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e: React.MouseEvent) => e.stopPropagation()}
+                aria-label={`${link.type} - ${title}`}
               >
                 <Badge
                   className="flex items-center gap-1.5 text-xs bg-black text-white hover:bg-black/90"
