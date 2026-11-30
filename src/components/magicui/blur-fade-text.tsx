@@ -1,86 +1,50 @@
+import React, { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
-import { motion, type Variants } from "motion/react";
-import { useMemo } from "react";
 
 interface BlurFadeTextProps {
   text: string;
   className?: string;
-  variant?: {
-    hidden: { y: number };
-    visible: { y: number };
-  };
   duration?: number;
-  characterDelay?: number;
   delay?: number;
   yOffset?: number;
-  animateByCharacter?: boolean;
   initial?: false | "hidden";
 }
 
-const BlurFadeText = ({
+const BlurFadeText: React.FC<BlurFadeTextProps> = ({
   text,
   className,
-  variant,
   duration = 0.4,
-  characterDelay = 0.03,
   delay = 0,
   yOffset = 8,
-  animateByCharacter = false,
   initial = "hidden",
-}: BlurFadeTextProps) => {
-  const defaultVariants: Variants = {
-    hidden: { y: -yOffset, opacity: 0, filter: "blur(8px)" },
-    visible: { y: 0, opacity: 1, filter: "blur(0px)" },
-  };
-  const combinedVariants = variant || defaultVariants;
-  const characters = useMemo(() => Array.from(text), [text]);
+}) => {
+  const [isVisible, setIsVisible] = useState(initial === false);
 
-  if (animateByCharacter) {
-    return (
-      <div className="flex">
-        {characters.map((char, i) => {
-          const charVariants: Variants = {
-            hidden: { y: -yOffset, opacity: 0, filter: "blur(8px)" },
-            visible: { y: 0, opacity: 1, filter: "blur(0px)" },
-          };
-          return (
-            <motion.span
-              key={i}
-              initial={initial}
-              animate="visible"
-              variants={charVariants}
-              transition={{
-                duration,
-                delay: delay + i * characterDelay,
-                ease: "easeOut",
-              }}
-              className={cn("inline-block", className)}
-              style={{ width: char.trim() === "" ? "0.2em" : "auto" }}
-            >
-              {char}
-            </motion.span>
-          );
-        })}
-      </div>
-    );
+  useEffect(() => {
+    if (initial === false) return;
+    const timer = setTimeout(() => setIsVisible(true), 20);
+    return () => clearTimeout(timer);
+  }, [initial]);
+
+  if (initial === false) {
+    return <span className={cn("inline-block", className)}>{text}</span>;
   }
 
   return (
-    <div className="flex">
-      <motion.span
-        initial={initial}
-        animate="visible"
-        variants={combinedVariants}
-        transition={{
-          duration,
-          delay,
-          ease: "easeOut",
-        }}
-        className={cn("inline-block", className)}
-      >
-        {text}
-      </motion.span>
-    </div>
+    <span
+      className={cn("inline-block", className)}
+      style={{
+        opacity: isVisible ? 1 : 0,
+        transform: isVisible ? "translateY(0)" : `translateY(${yOffset}px)`,
+        transitionProperty: "opacity, transform",
+        transitionDuration: `${duration}s`,
+        transitionDelay: `${delay}s`,
+        transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
+        willChange: isVisible ? "auto" : "opacity, transform",
+      }}
+    >
+      {text}
+    </span>
   );
 };
 

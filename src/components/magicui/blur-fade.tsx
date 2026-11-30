@@ -1,63 +1,75 @@
-import { AnimatePresence, motion, useInView, type Variants } from "motion/react";
-import { useRef } from "react";
+import React, { useRef, useState, useEffect } from "react";
+import { cn } from "@/lib/utils";
 
 interface BlurFadeProps {
   children: React.ReactNode;
   className?: string;
-  variant?: {
-    hidden: { y: number };
-    visible: { y: number };
-  };
   duration?: number;
   delay?: number;
   yOffset?: number;
   inView?: boolean;
   inViewMargin?: string;
-  blur?: string;
   initial?: false | "hidden";
 }
 
-const BlurFade = ({
+const BlurFade: React.FC<BlurFadeProps> = ({
   children,
   className,
-  variant,
   duration = 0.4,
   delay = 0,
   yOffset = 6,
   inView = false,
   inViewMargin = "-50px",
-  blur = "6px",
   initial = "hidden",
-}: BlurFadeProps) => {
-  const ref = useRef(null);
-  const inViewResult = useInView(ref, {
-    once: true,
-    ...(inViewMargin ? { margin: inViewMargin as any } : {})
-  });
-  const isInView = !inView || inViewResult;
-  const defaultVariants: Variants = {
-    hidden: { y: -yOffset, opacity: 0, filter: `blur(${blur})` },
-    visible: { y: 0, opacity: 1, filter: `blur(0px)` },
-  };
-  const combinedVariants = variant || defaultVariants;
+}) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(initial === false);
+
+  useEffect(() => {
+    if (initial === false) return;
+
+    if (!inView) {
+      const timer = setTimeout(() => setIsVisible(true), 20);
+      return () => clearTimeout(timer);
+    }
+
+    const el = ref.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: inViewMargin }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [inView, inViewMargin, initial]);
+
+  if (initial === false) {
+    return <div className={className}>{children}</div>;
+  }
+
   return (
-    <AnimatePresence>
-      <motion.div
-        ref={ref}
-        initial={initial}
-        animate={isInView ? "visible" : "hidden"}
-        exit="hidden"
-        variants={combinedVariants}
-        transition={{
-          delay: 0.04 + delay,
-          duration,
-          ease: "easeOut",
-        }}
-        className={className}
-      >
-        {children}
-      </motion.div>
-    </AnimatePresence>
+    <div
+      ref={ref}
+      className={cn(className)}
+      style={{
+        opacity: isVisible ? 1 : 0,
+        transform: isVisible ? "translateY(0)" : `translateY(${yOffset}px)`,
+        transitionProperty: "opacity, transform",
+        transitionDuration: `${duration}s`,
+        transitionDelay: `${delay}s`,
+        transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
+        willChange: isVisible ? "auto" : "opacity, transform",
+      }}
+    >
+      {children}
+    </div>
   );
 };
 
