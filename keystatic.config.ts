@@ -10,7 +10,7 @@ export default config({
           kind: 'local',
         },
   cloud: {
-    project: 'ndrean-id/ndrean-id-github-io',
+    project: 'github/portofolio',
   },
   collections: {
     blog: collection({
