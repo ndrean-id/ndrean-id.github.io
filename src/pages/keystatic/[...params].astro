@@ -1,0 +1,22 @@
+---
+export const prerender = true;
+
+export function getStaticPaths() {
+  return [
+    { params: { params: undefined } },
+  ];
+}
+
+import KeystaticApp from "@/components/KeystaticApp";
+---
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Keystatic Admin - ndrean-id</title>
+  </head>
+  <body style="margin: 0; padding: 0;">
+    <KeystaticApp client:only="react" />
+  </body>
+</html>

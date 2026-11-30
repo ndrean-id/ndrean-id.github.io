@@ -4,12 +4,14 @@ export default config({
   storage:
     process.env.NODE_ENV === 'production'
       ? {
-          kind: 'github',
-          repo: 'ndrean-id/ndrean-id.github.io',
+          kind: 'cloud',
         }
       : {
           kind: 'local',
         },
+  cloud: {
+    project: 'ndrean-id/ndrean-id-github-io',
+  },
   collections: {
     blog: collection({
       label: 'Blog Posts',
