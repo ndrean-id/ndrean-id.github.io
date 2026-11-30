@@ -1,0 +1,36 @@
+{
+  "items": [
+    {
+      "school": "Founder Fellowship SF",
+      "href": "https://foundersfellowship.io",
+      "degree": "Cohort 4 - Founder in Residence",
+      "logoUrl": "https://avatar.vercel.sh/founder-fellowship?size=40",
+      "start": "2023",
+      "end": "2023"
+    },
+    {
+      "school": "University of British Columbia",
+      "href": "https://ubc.ca",
+      "degree": "Bachelor of Science, Computer Science",
+      "logoUrl": "https://www.google.com/s2/favicons?domain=ubc.ca&sz=128",
+      "start": "2018",
+      "end": "2023"
+    },
+    {
+      "school": "Simon Fraser University",
+      "href": "https://sfu.ca",
+      "degree": "Bachelor of Business Administration",
+      "logoUrl": "https://www.google.com/s2/favicons?domain=sfu.ca&sz=128",
+      "start": "2018",
+      "end": "2023"
+    },
+    {
+      "school": "International Baccalaureate",
+      "href": "https://ibo.org",
+      "degree": "IB Diploma",
+      "logoUrl": "https://www.google.com/s2/favicons?domain=ibo.org&sz=128",
+      "start": "2014",
+      "end": "2018"
+    }
+  ]
+}

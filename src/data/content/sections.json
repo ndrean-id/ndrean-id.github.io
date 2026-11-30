@@ -1,0 +1,16 @@
+{
+  "aboutHeading": "About",
+  "workHeading": "Work Experience",
+  "workEnabled": true,
+  "educationHeading": "Education",
+  "educationEnabled": true,
+  "skillsHeading": "Skills",
+  "skillsEnabled": true,
+  "projectsLabel": "My Projects",
+  "projectsHeading": "Check out my latest work",
+  "projectsText": "I've worked on a variety of projects, from simple websites to complex web applications. Here are a few of my favorites.",
+  "projectsEnabled": true,
+  "contactHeading": "Get in Touch",
+  "contactText": "Want to chat? Just shoot me an email or connect on LinkedIn and I'll respond whenever I can.",
+  "contactEnabled": true
+}

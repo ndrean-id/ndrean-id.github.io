@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "company": "Meridian Labs",
+      "href": "https://meridian.so",
+      "location": "Austin, TX",
+      "title": "Co-founder & Engineer",
+      "logoUrl": "https://avatar.vercel.sh/meridian-labs?size=40",
+      "start": "January 2023",
+      "end": "",
+      "description": "Building a suite of developer productivity tools focused on local-first architecture and offline sync. Grew to 1,200 paying customers within the first year. Responsible for the full stack - product, engineering, and growth.",
+      "badges": ["Founder"]
+    },
+    {
+      "company": "Stripe",
+      "href": "https://stripe.com",
+      "location": "San Francisco, CA",
+      "title": "Software Engineer Intern",
+      "logoUrl": "https://www.google.com/s2/favicons?domain=stripe.com&sz=128",
+      "start": "May 2022",
+      "end": "August 2022",
+      "description": "Worked on the Payments Infrastructure team. Built an internal load-testing framework in Go that reduced regression testing time by 60%. Contributed to the migration of legacy billing logic to a new event-driven architecture using Kafka.",
+      "badges": []
+    },
+    {
+      "company": "Cloudflare",
+      "href": "https://cloudflare.com",
+      "location": "Remote",
+      "title": "Software Engineer Intern",
+      "logoUrl": "https://www.google.com/s2/favicons?domain=cloudflare.com&sz=128",
+      "start": "September 2021",
+      "end": "December 2021",
+      "description": "Joined the Workers team during a co-op term. Implemented a new dashboard UI for monitoring Worker invocation metrics using React and D3. Added support for custom error boundaries in the Workers runtime sandbox.",
+      "badges": []
+    },
+    {
+      "company": "Datadog",
+      "href": "https://datadoghq.com",
+      "location": "New York, NY",
+      "title": "Software Engineer Intern",
+      "logoUrl": "https://www.google.com/s2/favicons?domain=datadoghq.com&sz=128",
+      "start": "January 2021",
+      "end": "April 2021",
+      "description": "Built new alert correlation features in the Incidents product using Python and React. Improved p99 query latency on the metrics explorer by 40% through query plan optimizations in PostgreSQL.",
+      "badges": []
+    },
+    {
+      "company": "Benchling",
+      "href": "https://benchling.com",
+      "location": "San Francisco, CA",
+      "title": "Software Engineer Intern",
+      "logoUrl": "https://www.google.com/s2/favicons?domain=benchling.com&sz=128",
+      "start": "May 2020",
+      "end": "August 2020",
+      "description": "Worked on the scientific data platform team. Implemented a bulk import pipeline for lab instrument data using TypeScript and AWS Lambda, reducing manual data entry time for research teams by over 80%.",
+      "badges": []
+    },
+    {
+      "company": "Relay Labs",
+      "href": "https://relay.app",
+      "location": "Vancouver, BC",
+      "title": "Software Engineer Intern",
+      "logoUrl": "https://www.google.com/s2/favicons?domain=relay.app&sz=128",
+      "start": "September 2019",
+      "end": "December 2019",
+      "description": "Early-stage startup building workflow automation tools. Shipped core integrations with Slack, Notion, and GitHub. Designed the initial webhook delivery system in Node.js that handled over 500k events per day at peak.",
+      "badges": []
+    }
+  ]
+}

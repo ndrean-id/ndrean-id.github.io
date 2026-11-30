@@ -1,0 +1,77 @@
+{
+  "items": [
+    {
+      "title": "Stackwise",
+      "description": "Built an AI-powered code review tool that integrates with GitHub PRs and provides context-aware feedback based on your team's codebase conventions. Used by 300+ engineering teams.",
+      "dates": "March 2024 - Present",
+      "websiteUrl": "https://stackwise.dev",
+      "sourceUrl": "",
+      "image": "/example-website.webp",
+      "video": "",
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL",
+        "Prisma",
+        "TailwindCSS",
+        "Stripe",
+        "Shadcn UI",
+        "OpenAI API"
+      ],
+      "active": true
+    },
+    {
+      "title": "Logport",
+      "description": "Open-source structured logging dashboard for Node.js and Python services. Ingest logs via a lightweight SDK, query them with a SQL-like syntax, and set up alerts in minutes.",
+      "dates": "October 2023 - February 2024",
+      "websiteUrl": "https://logport.io",
+      "sourceUrl": "https://github.com/alexmercer-dev/logport",
+      "image": "",
+      "video": "https://cdn.magicui.design/bento-grid.mp4",
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "ClickHouse",
+        "TailwindCSS",
+        "Shadcn UI",
+        "Cloudflare Workers"
+      ],
+      "active": true
+    },
+    {
+      "title": "Formbase",
+      "description": "A headless form backend that handles submissions, spam filtering, file uploads, and email notifications - no server required. Drop in one script tag and you're done.",
+      "dates": "June 2023 - September 2023",
+      "websiteUrl": "https://formbase.dev",
+      "sourceUrl": "https://github.com/alexmercer-dev/formbase",
+      "image": "/example-website.png",
+      "video": "",
+      "technologies": [
+        "Astro",
+        "TypeScript",
+        "Cloudflare Workers",
+        "TailwindCSS",
+        "Stripe",
+        "Resend"
+      ],
+      "active": true
+    },
+    {
+      "title": "Patchwork",
+      "description": "A visual diff tool for design tokens and Tailwind config changes. Connect it to your repo and get a live preview of how a config change affects every component in your design system.",
+      "dates": "February 2023 - May 2023",
+      "websiteUrl": "https://patchwork.run",
+      "sourceUrl": "",
+      "image": "",
+      "video": "https://cdn.llm.report/openai-demo.mp4",
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "TailwindCSS",
+        "Shadcn UI",
+        "Vercel"
+      ],
+      "active": false
+    }
+  ]
+}
