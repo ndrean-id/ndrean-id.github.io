@@ -20,7 +20,12 @@ export default config({
       schema: {
         name: fields.text({ label: 'Nama Lengkap', defaultValue: 'Andre Wahyu - ndrean-id' }),
         initials: fields.text({ label: 'Inisial (Untuk Avatar Fallback)', defaultValue: 'AW' }),
-        avatarUrl: fields.text({ label: 'Foto Profil (URL atau Path lokal, misal /picofme.png)', defaultValue: '/picofme.png' }),
+        avatarUrl: fields.image({
+          label: 'Foto Profil (Upload File)',
+          description: 'Upload foto profil kamu langsung dari komputer (JPG/PNG/WebP)',
+          directory: 'public/images',
+          publicPath: '/images/',
+        }),
         location: fields.text({ label: 'Lokasi (misal: Indonesia / Jakarta)', defaultValue: 'Indonesia' }),
         locationLink: fields.text({ label: 'Link Google Maps Lokasi', defaultValue: 'https://www.google.com/maps' }),
         description: fields.text({ label: 'Headline / Deskripsi Singkat', multiline: true }),
