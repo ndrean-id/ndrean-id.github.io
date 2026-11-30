@@ -82,22 +82,16 @@ export const DATA = {
     email: "alex@alexmercer.dev",
     tel: "+1 512 000 0000",
     social: {
-      GitHub: {
-        name: "GitHub",
-        url: "https://github.com",
-        icon: Icons.github,
+      Youtube: {
+        name: "Youtube",
+        url: "https://youtube.com",
+        icon: Icons.youtube,
         navbar: true,
       },
       LinkedIn: {
         name: "LinkedIn",
         url: "https://linkedin.com",
         icon: Icons.linkedin,
-        navbar: true,
-      },
-      Youtube: {
-        name: "Youtube",
-        url: "https://youtube.com",
-        icon: Icons.youtube,
         navbar: true,
       },
       email: {
