@@ -2,8 +2,8 @@
 import "../styles/global.css";
 import { DATA } from "@/data/resume";
 import { CONFIG } from "@/data/config";
-import NavbarIsland from "@/components/NavbarIsland";
-import { FlickeringGrid } from "@/components/magicui/flickering-grid";
+import Navbar from "@/components/Navbar.astro";
+import FlickeringGrid from "@/components/magicui/FlickeringGrid.astro";
 import outfitWoff2 from "@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url";
 
 interface Props {
@@ -151,14 +151,9 @@ const { baseFontSize } = CONFIG.typography;
     <!-- FlickeringGrid header background - matches template exactly -->
     <div class="absolute inset-0 top-0 left-0 right-0 h-25 overflow-hidden z-0">
       <FlickeringGrid
-        client:idle
         className="h-full w-full"
         squareSize={2}
         gridGap={2}
-        style={{
-          maskImage: "linear-gradient(to bottom, black, transparent)",
-          WebkitMaskImage: "linear-gradient(to bottom, black, transparent)",
-        }}
       />
     </div>
 
@@ -167,7 +162,7 @@ const { baseFontSize } = CONFIG.typography;
       <slot />
     </div>
 
-    <!-- Navbar: ThemeProvider + TooltipProvider + Navbar all in one React island -->
-    <NavbarIsland client:load />
+    <!-- Navbar: Pure Astro component with zero client JS runtime -->
+    <Navbar />
   </body>
 </html>

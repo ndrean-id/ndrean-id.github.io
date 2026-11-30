@@ -1,0 +1,117 @@
+---
+interface Props {
+  className?: string;
+  squareSize?: number;
+  gridGap?: number;
+  flickerChance?: number;
+  maxOpacity?: number;
+}
+
+const {
+  className = "",
+  squareSize = 2,
+  gridGap = 2,
+  flickerChance = 0.3,
+  maxOpacity = 0.3,
+} = Astro.props;
+---
+
+<div
+  class:list={["h-full w-full", className]}
+  style="mask-image: linear-gradient(to bottom, black, transparent); -webkit-mask-image: linear-gradient(to bottom, black, transparent);"
+>
+  <canvas
+    id="flickering-grid-canvas"
+    class="pointer-events-none w-full h-full block"
+    data-square-size={squareSize}
+    data-grid-gap={gridGap}
+    data-flicker-chance={flickerChance}
+    data-max-opacity={maxOpacity}
+  ></canvas>
+</div>
+
+<script is:inline>
+  (function () {
+    const canvas = document.getElementById("flickering-grid-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const squareSize = Number(canvas.dataset.squareSize) || 2;
+    const gridGap = Number(canvas.dataset.gridGap) || 2;
+    const flickerChance = Number(canvas.dataset.flickerChance) || 0.3;
+    const maxOpacity = Number(canvas.dataset.maxOpacity) || 0.3;
+
+    let width = 0;
+    let height = 0;
+    let cols = 0;
+    let rows = 0;
+    let squares = new Float32Array(0);
+    let dpr = window.devicePixelRatio || 1;
+    let isDark = document.documentElement.classList.contains("dark");
+
+    function setup() {
+      const rect = canvas.getBoundingClientRect();
+      width = Math.floor(rect.width);
+      height = Math.floor(rect.height);
+      if (width === 0 || height === 0) return;
+      dpr = window.devicePixelRatio || 1;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      cols = Math.floor(width / (squareSize + gridGap));
+      rows = Math.floor(height / (squareSize + gridGap));
+      squares = new Float32Array(cols * rows);
+      for (let i = 0; i < squares.length; i++) {
+        squares[i] = Math.random() * maxOpacity;
+      }
+    }
+
+    setup();
+    window.addEventListener("resize", setup, { passive: true });
+
+    const observer = new MutationObserver(() => {
+      isDark = document.documentElement.classList.contains("dark");
+    });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+
+    let inView = true;
+    const io = new IntersectionObserver(([e]) => {
+      inView = e.isIntersecting;
+    });
+    io.observe(canvas);
+
+    let lastTime = performance.now();
+    function animate(time) {
+      if (inView && squares.length > 0) {
+        const delta = Math.min((time - lastTime) / 1000, 0.1);
+        lastTime = time;
+        const color = isDark ? "255, 255, 255," : "0, 0, 0,";
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const step = squareSize + gridGap;
+
+        for (let i = 0; i < cols; i++) {
+          for (let j = 0; j < rows; j++) {
+            const idx = i * rows + j;
+            if (Math.random() < flickerChance * delta) {
+              squares[idx] = Math.random() * maxOpacity;
+            }
+            ctx.fillStyle = `rgba(${color} ${squares[idx]})`;
+            ctx.fillRect(
+              i * step * dpr,
+              j * step * dpr,
+              squareSize * dpr,
+              squareSize * dpr
+            );
+          }
+        }
+      } else {
+        lastTime = time;
+      }
+      requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
+  })();
+</script>
