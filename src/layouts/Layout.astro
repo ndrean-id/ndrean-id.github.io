@@ -4,6 +4,7 @@ import { DATA } from "@/data/resume";
 import { CONFIG } from "@/data/config";
 import NavbarIsland from "@/components/NavbarIsland";
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
+import outfitWoff2 from "@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url";
 
 interface Props {
   title?: string;
@@ -58,6 +59,15 @@ const { baseFontSize } = CONFIG.typography;
         } catch (_) {}
       })();
     </script>
+
+    <!-- Preload primary web font to eliminate LCP text render delay -->
+    <link
+      rel="preload"
+      href={outfitWoff2}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
 
     <!-- Theme variables from config.ts -->
     <style
