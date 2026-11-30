@@ -14,7 +14,9 @@ interface BlurFadeProps {
   inView?: boolean;
   inViewMargin?: string;
   blur?: string;
+  initial?: false | "hidden";
 }
+
 const BlurFade = ({
   children,
   className,
@@ -25,6 +27,7 @@ const BlurFade = ({
   inView = false,
   inViewMargin = "-50px",
   blur = "6px",
+  initial = "hidden",
 }: BlurFadeProps) => {
   const ref = useRef(null);
   const inViewResult = useInView(ref, {
@@ -41,7 +44,7 @@ const BlurFade = ({
     <AnimatePresence>
       <motion.div
         ref={ref}
-        initial="hidden"
+        initial={initial}
         animate={isInView ? "visible" : "hidden"}
         exit="hidden"
         variants={combinedVariants}

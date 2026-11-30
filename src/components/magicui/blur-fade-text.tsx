@@ -14,7 +14,9 @@ interface BlurFadeTextProps {
   delay?: number;
   yOffset?: number;
   animateByCharacter?: boolean;
+  initial?: false | "hidden";
 }
+
 const BlurFadeText = ({
   text,
   className,
@@ -24,6 +26,7 @@ const BlurFadeText = ({
   delay = 0,
   yOffset = 8,
   animateByCharacter = false,
+  initial = "hidden",
 }: BlurFadeTextProps) => {
   const defaultVariants: Variants = {
     hidden: { y: -yOffset, opacity: 0, filter: "blur(8px)" },
@@ -43,7 +46,7 @@ const BlurFadeText = ({
           return (
             <motion.span
               key={i}
-              initial="hidden"
+              initial={initial}
               animate="visible"
               variants={charVariants}
               transition={{
@@ -65,7 +68,7 @@ const BlurFadeText = ({
   return (
     <div className="flex">
       <motion.span
-        initial="hidden"
+        initial={initial}
         animate="visible"
         variants={combinedVariants}
         transition={{

@@ -39,14 +39,9 @@ export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
     const colorToResolve = colorValue || "var(--foreground)"
 
     if (colorToResolve.startsWith("var(")) {
-      const tempEl = document.createElement("div")
-      tempEl.style.color = colorToResolve
-      tempEl.style.position = "absolute"
-      tempEl.style.visibility = "hidden"
-      document.body.appendChild(tempEl)
-      const computedColor = window.getComputedStyle(tempEl).color
-      document.body.removeChild(tempEl)
-      return computedColor || "rgb(0, 0, 0)"
+      const varName = colorToResolve.slice(4, -1).trim();
+      const val = getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+      return val || "rgb(0, 0, 0)";
     }
 
     return colorToResolve
