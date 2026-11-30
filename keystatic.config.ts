@@ -1,4 +1,4 @@
-import { config, fields, collection, singleton } from '@keystatic/core';
+import { config, fields, collection, singleton, component } from '@keystatic/core';
 
 export default config({
   storage:
@@ -195,6 +195,16 @@ export default config({
               directory: 'public/portofolio',
               publicPath: '/portofolio/',
             },
+          },
+          components: {
+            MediaContainer: component({
+              preview: () => null,
+              label: 'Media Container (Gambar/Video)',
+              schema: {
+                src: fields.text({ label: 'URL Gambar / Video' }),
+                alt: fields.text({ label: 'Teks Deskripsi / Alt' }),
+              },
+            }),
           },
         }),
       },
