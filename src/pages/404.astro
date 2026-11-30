@@ -8,6 +8,15 @@ import KeystaticApp from "@/components/KeystaticApp";
 <script is:inline>
   if (window.location.pathname.startsWith('/keystatic')) {
     document.documentElement.classList.add('is-keystatic');
+    if (
+      window.location.pathname.startsWith('/keystatic/') &&
+      window.location.pathname.length > '/keystatic/'.length &&
+      window.location.pathname.endsWith('/')
+    ) {
+      const cleanPath = window.location.pathname.replace(/\/+$/, '');
+      const cleanUrl = window.location.origin + cleanPath + window.location.search + window.location.hash;
+      window.history.replaceState(null, '', cleanUrl);
+    }
   }
 </script>
 
