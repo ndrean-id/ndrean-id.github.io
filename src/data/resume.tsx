@@ -48,7 +48,7 @@ export const DATA = {
       order: 8, enabled: true,
       label: "Contact",
       heading: "Get in Touch",
-      text: "Want to chat? Just shoot me a dm with a direct question on twitter and I'll respond whenever I can. I will ignore all soliciting.",
+      text: "Want to chat? Just shoot me an email or connect on LinkedIn and I'll respond whenever I can.",
     },
   },
   photos: [
@@ -92,12 +92,6 @@ export const DATA = {
         name: "LinkedIn",
         url: "https://linkedin.com",
         icon: Icons.linkedin,
-        navbar: true,
-      },
-      X: {
-        name: "X",
-        url: "https://x.com",
-        icon: Icons.x,
         navbar: true,
       },
       Youtube: {
