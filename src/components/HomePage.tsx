@@ -152,12 +152,19 @@ export default function HomePage() {
                 text={DATA.description}
               />
             </div>
-            <BlurFade initial={false} delay={0} className="order-1 md:order-2">
-              <Avatar className="size-24 md:size-32 border rounded-full shadow-lg ring-4 ring-muted">
-                <AvatarImage alt={DATA.name} src={DATA.avatarUrl} width={128} height={128} decoding="async" />
-                <AvatarFallback>{DATA.initials}</AvatarFallback>
-              </Avatar>
-            </BlurFade>
+            <div className="order-1 md:order-2">
+              <div className="size-24 md:size-32 border rounded-full shadow-lg ring-4 ring-muted overflow-hidden flex items-center justify-center bg-muted">
+                <img
+                  alt={DATA.name}
+                  src={DATA.avatarUrl}
+                  width={128}
+                  height={128}
+                  loading="eager"
+                  decoding="async"
+                  className="aspect-square size-full object-cover rounded-full"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>

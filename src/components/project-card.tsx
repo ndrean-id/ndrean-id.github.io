@@ -3,7 +3,7 @@
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { ArrowUpRight } from "lucide-react";
-import { useState, useRef, useEffect } from "react";
+import { useState } from "react";
 import Markdown from "react-markdown";
 
 function ProjectImage({ src, alt }: { src: string; alt: string }) {
@@ -28,32 +28,10 @@ function ProjectImage({ src, alt }: { src: string; alt: string }) {
 }
 
 function ProjectVideo({ src, title }: { src: string; title: string }) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [shouldLoad, setShouldLoad] = useState(false);
-
-  useEffect(() => {
-    const el = videoRef.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShouldLoad(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "200px" }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <video
-      ref={videoRef}
-      src={shouldLoad ? src : undefined}
-      autoPlay={shouldLoad}
+      src={src}
+      autoPlay
       loop
       muted
       playsInline
