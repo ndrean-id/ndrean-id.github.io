@@ -150,7 +150,12 @@ export default config({
             dates: fields.text({ label: 'Waktu Pengerjaan (misal: 2024)' }),
             websiteUrl: fields.text({ label: 'URL Demo / Live Website' }),
             sourceUrl: fields.text({ label: 'URL GitHub / Source Code (Opsional)' }),
-            image: fields.text({ label: 'URL / Path Gambar Cover Proyek' }),
+            image: fields.image({
+              label: 'Foto Cover Proyek (Upload File)',
+              description: 'Upload gambar cover proyek (Otomatis auto-crop 16:9 & convert ke WebP ringan)',
+              directory: 'public/images/projects',
+              publicPath: '/images/projects/',
+            }),
             video: fields.text({ label: 'URL Video Demo (Opsional)' }),
             technologies: fields.array(fields.text({ label: 'Teknologi' }), {
               itemLabel: props => props.value,

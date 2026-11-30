@@ -5,8 +5,11 @@ import config from '../../keystatic.config';
 function showWebPNotification(
   originalName: string,
   origBytes: number,
+  origDim: string,
   newName: string,
-  newBytes: number
+  newBytes: number,
+  newDim: string,
+  cropType: string
 ) {
   try {
     const origKB = (origBytes / 1024).toFixed(0);
@@ -39,9 +42,9 @@ function showWebPNotification(
     toast.innerHTML = `
       <div style="background: rgba(16, 185, 129, 0.2); color: #34d399; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: bold; flex-shrink: 0;">✓</div>
       <div>
-        <div style="font-weight: 600; color: #34d399; margin-bottom: 2px;">Auto-Convert WebP Berhasil!</div>
+        <div style="font-weight: 600; color: #34d399; margin-bottom: 2px;">Auto-Crop & WebP Berhasil! (${cropType})</div>
         <div style="color: #cbd5e1; font-size: 12px;">
-          ${originalName} (${origKB} KB) ➔ <strong>${newName}</strong> (${newKB} KB)
+          ${originalName} (${origDim}, ${origKB} KB) ➔ <strong>${newName}</strong> (${newDim}, ${newKB} KB)
           <span style="color: #10b981; font-weight: bold; margin-left: 4px;">(Hemat ${savedPct}%)</span>
         </div>
       </div>
@@ -65,19 +68,10 @@ function showWebPNotification(
 
 function convertImageFileToWebP(
   file: File,
-  maxDimension: number = 1920,
   quality: number = 0.85
 ): Promise<File> {
-  // Never convert SVGs (they are vector icons)
+  // Never convert SVGs (vector icons)
   if (file.type === 'image/svg+xml' || file.name.toLowerCase().endsWith('.svg')) {
-    return Promise.resolve(file);
-  }
-
-  // If already WebP and lightweight (< 500 KB), no need to re-encode
-  if (
-    (file.type === 'image/webp' || file.name.toLowerCase().endsWith('.webp')) &&
-    file.size < 500 * 1024
-  ) {
     return Promise.resolve(file);
   }
 
@@ -92,23 +86,85 @@ function convertImageFileToWebP(
     img.onload = () => {
       URL.revokeObjectURL(objectUrl);
 
-      let width = img.naturalWidth || img.width;
-      let height = img.naturalHeight || img.height;
+      const originalWidth = img.naturalWidth || img.width;
+      const originalHeight = img.naturalHeight || img.height;
 
-      // Scale down if exceeds maxDimension while preserving aspect ratio
-      if (width > maxDimension || height > maxDimension) {
-        if (width > height) {
-          height = Math.round((height * maxDimension) / width);
-          width = maxDimension;
+      let cropX = 0;
+      let cropY = 0;
+      let cropWidth = originalWidth;
+      let cropHeight = originalHeight;
+
+      let targetRatio: number | null = null;
+      let maxW = 1280;
+      let maxH = 720;
+      let cropTypeLabel = 'Optimized';
+
+      const path = typeof window !== 'undefined' ? window.location.pathname : '';
+
+      if (path.includes('/singleton/projects')) {
+        // Project card cover: 16:9 widescreen format
+        targetRatio = 16 / 9;
+        maxW = 1280;
+        maxH = 720;
+        cropTypeLabel = '16:9 Proyek';
+      } else if (path.includes('/singleton/profile')) {
+        // Profile photo: 1:1 square format
+        targetRatio = 1;
+        maxW = 512;
+        maxH = 512;
+        cropTypeLabel = '1:1 Avatar';
+      } else if (path.includes('/collection/blog')) {
+        // Blog cover / doc: 16:9 widescreen format
+        targetRatio = 16 / 9;
+        maxW = 1280;
+        maxH = 720;
+        cropTypeLabel = '16:9 Portofolio';
+      } else {
+        // General: maintain aspect ratio, max 1280px
+        maxW = 1280;
+        maxH = 1280;
+      }
+
+      // Perform center-crop if targetRatio is set
+      if (targetRatio) {
+        const currentRatio = originalWidth / originalHeight;
+        if (currentRatio > targetRatio) {
+          // Image is wider than target: center crop width
+          cropWidth = Math.round(originalHeight * targetRatio);
+          cropHeight = originalHeight;
+          cropX = Math.round((originalWidth - cropWidth) / 2);
+          cropY = 0;
+        } else if (currentRatio < targetRatio) {
+          // Image is taller than target: center crop height
+          cropWidth = originalWidth;
+          cropHeight = Math.round(originalWidth / targetRatio);
+          cropX = 0;
+          cropY = Math.round((originalHeight - cropHeight) / 2);
+        }
+      }
+
+      // Scale down cropped area to target dimensions
+      let finalWidth = cropWidth;
+      let finalHeight = cropHeight;
+
+      if (finalWidth > maxW || finalHeight > maxH) {
+        if (targetRatio) {
+          finalWidth = maxW;
+          finalHeight = Math.round(maxW / targetRatio);
         } else {
-          width = Math.round((width * maxDimension) / height);
-          height = maxDimension;
+          if (finalWidth > finalHeight) {
+            finalHeight = Math.round((finalHeight * maxW) / finalWidth);
+            finalWidth = maxW;
+          } else {
+            finalWidth = Math.round((finalWidth * maxH) / finalHeight);
+            finalHeight = maxH;
+          }
         }
       }
 
       const canvas = document.createElement('canvas');
-      canvas.width = width;
-      canvas.height = height;
+      canvas.width = finalWidth;
+      canvas.height = finalHeight;
       const ctx = canvas.getContext('2d');
 
       if (!ctx) {
@@ -116,7 +172,11 @@ function convertImageFileToWebP(
         return;
       }
 
-      ctx.drawImage(img, 0, 0, width, height);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+
+      // Draw cropped and scaled image onto canvas
+      ctx.drawImage(img, cropX, cropY, cropWidth, cropHeight, 0, 0, finalWidth, finalHeight);
 
       canvas.toBlob(
         (blob) => {
@@ -139,11 +199,22 @@ function convertImageFileToWebP(
             lastModified: Date.now(),
           });
 
+          const origDim = `${originalWidth}×${originalHeight}`;
+          const newDim = `${finalWidth}×${finalHeight}`;
+
           console.info(
-            `[Keystatic WebP Auto-Converter] "${file.name}" (${(file.size / 1024).toFixed(1)} KB) ➔ "${newName}" (${(webpFile.size / 1024).toFixed(1)} KB)`
+            `[Keystatic Auto-Crop & WebP] "${file.name}" (${origDim}, ${(file.size / 1024).toFixed(1)} KB) ➔ "${newName}" (${newDim}, ${(webpFile.size / 1024).toFixed(1)} KB)`
           );
 
-          showWebPNotification(file.name, file.size, newName, webpFile.size);
+          showWebPNotification(
+            file.name,
+            file.size,
+            origDim,
+            newName,
+            webpFile.size,
+            newDim,
+            cropTypeLabel
+          );
 
           resolve(webpFile);
         },

@@ -6,7 +6,7 @@
       "dates": "March 2024 - Present",
       "websiteUrl": "https://stackwise.dev",
       "sourceUrl": "",
-      "image": "/example-website.webp",
+      "image": "/images/projects/example-website.webp",
       "video": "",
       "technologies": [
         "Next.js",
@@ -44,7 +44,7 @@
       "dates": "June 2023 - September 2023",
       "websiteUrl": "https://formbase.dev",
       "sourceUrl": "https://github.com/alexmercer-dev/formbase",
-      "image": "/example-website.webp",
+      "image": "/images/projects/example-website.webp",
       "video": "",
       "technologies": [
         "Astro",
